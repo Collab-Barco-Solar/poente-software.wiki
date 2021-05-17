@@ -5,11 +5,11 @@ Janeiro, 2021
 
 ComponentDidMount
 
-## Justificativa
+## 1 - Justificativa
 Com o objetivo de desenvolver um programa que possa auxiliar na compreensão e análise da telemetria do poente (um barco movido a energia solar), foi necessário encontrar uma maneira de armazenar os dados recebidos, em tempo real, e acessá-los para que estes fossem exibidos em uma interface com o usuário (o software da telemetria). Para tal, decidiu-se utilizar uma estrutura de banco de dados.
 	A tecnologia do banco de dados, definida previamente, foi o sqlite3. Trata-se de uma biblioteca ideal para utilizações locais, sem necessidade de servidores. Então o desafio foi encontrar uma maneira de fazer a leitura desse banco de dados.
 
-##   IpcMain e IpcRenderer
+##  2 - IpcMain e IpcRenderer
 Para a utilização do sqlite3 com o react e o Electron, foi verificada a necessidade de fazer uma separação entre o processo de renderização e o processo de busca de dados, para não haver um conflito entre o Electron e a biblioteca do sqlite3. Para isso, utilizou-se os módulos IpcMain e IpcRenderer, já contidos no Electron. Estes módulos permitem a emissão, recepção e resposta de mensagens assíncronas entre diferentes processos.
 Dentro da pasta src (abreviação comum para source files - arquivos fonte), foi criada uma pasta para o gerenciamento dessas mensagens e do banco de dados em si. A funçãoO arquivo main vai esperar uma mensagem do renderer e, assim que receber a mensagem, vai ler o banco de dados e retornar um objeto com as informações como resposta.
 	
@@ -26,13 +26,13 @@ Essa ‘asynchronous-message’ é enviada por uma função definida no renderer
 
 
 
-## Sqlite3
+## 3 - Sqlite3
 A utilização direta do sqlite3 é feita apenas pelo arquivo main.js do message-control. Na inicialização do programa, o banco de dados é aberto como read-only, ficando pronto para ser lido.
 A leitura ocorre quando a função ouvinte percebe a mensagem ‘asynchronous-message’. Assim que isso ocorre, ela realiza o comando database.all, que executa uma query do sqlite passado pela string sql_command. Ou seja, vai executar um comando do sqlite que seja passado através de uma string. 
 Se o comando retornar alguma informação, como o comando utilizado, essa informação será armazenada no vetor ‘rows’, com cada linha retornada sendo uma posição do vetor.
 O comando utilizado para retornar a última linha é ‘SELECT * FROM Dados WHERE ID = (SELECT MAX(ID) FROM Dados);’. O SELECT é um comando que retorna a informação buscada. Nesse caso ele buscará todos (*) da tabela Dados que tem o ID (um campo de identificação da linha) igual ao maior ID da tabela. Ou seja, a última linha da tabela.
 
-## Component Did Mount
+## 4 - Component Did Mount
 Beleza, mas como fazer a chamada da função send de dentro de um componente de forma regular? Para a utilização no programa para a telemetria, é necessário que as informações atualizem regularmente, tornando as informações exibidas mais de acordo com a realidade. Para isso, utilizamos a função do ciclo de vida do react ComponentDidMount() para iniciar um timer que vai ler o banco de dados a cada intervalo de tempo.
 Primeiramente, no componente que exibe as informações instantâneas, criamos uma variável para o timer e outra para o state - que vai guardar as informações lidas do banco de dados.
 
@@ -43,7 +43,7 @@ Para a chamada regular do fetchData, foi usado o ComponentDidMount, que é uma f
 
 Assim, a cada intervalo de 2 segundos - que foi definido no código acima - a função send é chamada e os dados são atualizados com a leitura mais recente do banco de dados.
 
-## Referências
+## 5 - Referências
 Criação de timer para a leitura periódica. <https://blog.logrocket.com/patterns-for-data-fetching-in-react-981ced7e5c56/>
 
 Utilização do ipcMain e ipcRenderer e do sqlite3. <https://fmacedoo.medium.com/standalone-application-with-electron-react-and-sqlite-stack-9536a8b5a7b9>
