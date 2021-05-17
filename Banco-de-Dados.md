@@ -3,8 +3,6 @@ Guilherme Goes Zanetti
 Projeto Solares, Ufes
 Janeiro, 2021
 
-ComponentDidMount
-
 ## 1 - Justificativa
 Com o objetivo de desenvolver um programa que possa auxiliar na compreensão e análise da telemetria do poente (um barco movido a energia solar), foi necessário encontrar uma maneira de armazenar os dados recebidos, em tempo real, e acessá-los para que estes fossem exibidos em uma interface com o usuário (o software da telemetria). Para tal, decidiu-se utilizar uma estrutura de banco de dados.
 	A tecnologia do banco de dados, definida previamente, foi o sqlite3. Trata-se de uma biblioteca ideal para utilizações locais, sem necessidade de servidores. Então o desafio foi encontrar uma maneira de fazer a leitura desse banco de dados.
