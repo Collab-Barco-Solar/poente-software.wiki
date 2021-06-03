@@ -154,12 +154,12 @@ Software de exibição desenvolvido para Electron, com react.
 ## Cronograma
 
 Tarefas:
-Criar Script do Banco de Dados 
-Criação do Wireframe (Esqueleto do Design)
-Estruturação básica do layout
-Criação do componente de gráfico com dados de banco de dados
-Criação dos componentes de exibição de valores instantâneos das medidas
-Criação dos componentes de estado dos botões
-Alterar gráfico sendo exibido
-Criação do cronômetro
-Criação do contador de voltas
+* Criar Script do Banco de Dados 
+* Criação do Wireframe (Esqueleto do Design)
+* Estruturação básica do layout
+* Criação do componente de gráfico com dados de banco de dados
+* Criação dos componentes de exibição de valores instantâneos das medidas
+* Criação dos componentes de estado dos botões
+* Alterar gráfico sendo exibido
+* Criação do cronômetro
+* Criação do contador de voltas
